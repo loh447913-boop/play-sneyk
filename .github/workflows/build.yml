@@ -26,6 +26,7 @@ jobs:
     - name: Build with Buildozer
       run: |
         pip install --upgrade git+https://github.com/kivy/python-for-android.git@develop
+        yes | $HOME/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;33.0.0" || true
         buildozer -v android debug
 
     - name: Upload APK
