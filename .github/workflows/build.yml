@@ -25,8 +25,7 @@ jobs:
 
     - name: Build with Buildozer
       run: |
-        export ANDROID_HOME=$HOME/.buildozer/android/platform/android-sdk
-        export ANDROID_NDK_HOME=$HOME/.buildozer/android/platform/android-ndk-r25b
+        
         buildozer -v android debug
 
     - name: Upload APK
