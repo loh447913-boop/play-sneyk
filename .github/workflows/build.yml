@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    branches: [ "главный" ]
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
 
     - name: Build with Buildozer
       run: |
-        
+        pip install --upgrade git+https://github.com/kivy/python-for-android.git@develop
         buildozer -v android debug
 
     - name: Upload APK
